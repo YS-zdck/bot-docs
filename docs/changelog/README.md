@@ -4,6 +4,20 @@ sidebar: auto
 
 # 文档更新日志
 
+## 2026-11-28
+
+#### 新增接口文档
+
+* [互动事件类型](/develop/api-v2/server-inter/message/trans/interaction-type)：新增 `INTERACTION_CREATE` 互动类型集中说明，含外层 `type`、`data.type` 枚举、是否需响应及 `resolved` 字段
+
+## 2026-11-27
+
+#### 修改接口文档
+
+* [消息撤回](/develop/api-v2/server-inter/message/send-receive/reset)：群聊错误码新增 `40064009`（已被其他成员撤回）、`40064010`（已被本机器人撤回）
+* [获取群成员详情](/develop/api-v2/server-inter/group/manage/get-member)：错误码新增 `40103002`、`40011028`
+* [消息发送](/develop/api-v2/server-inter/message/send-receive/send)：单聊 `msg_id` 有效期说明修正为 60 分钟内有效
+
 ## 2026-11-17
 
 #### 修改接口文档

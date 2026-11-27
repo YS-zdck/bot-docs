@@ -5,7 +5,7 @@
 ## 消息按钮互动流程
 
 1. 机器人发送带有 `keyboard` 字段的消息。
-2. 用户点击按钮后，平台推送 `INTERACTION_CREATE` 事件。
+2. 用户点击按钮后，平台推送 `INTERACTION_CREATE` 事件，类型枚举见[互动事件类型](./interaction-type.md)。
 3. 机器人调用 `PUT /interactions/{interaction_id}` 响应互动。
 
 ## 携带 keyboard

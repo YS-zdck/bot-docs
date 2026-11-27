@@ -113,6 +113,7 @@ module.exports = {
                   "server-inter/message/trans/action-bar.md",
                   "server-inter/message/trans/custom-menu.md",
                   "server-inter/message/trans/command-panel.md",
+                  "server-inter/message/trans/interaction-type.md",
                   "server-inter/message/trans/interactions-response.md",
                 ]
               }

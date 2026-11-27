@@ -103,7 +103,7 @@ QQ 用户可以在 QQ 客户端主动设置是否接收机器人发送的主动�
 | input_notify | object | 否 | 输入状态通知对象，仅 `msg_type=6` 时使用 |
 | message_reference | MessageReference | 否 | 消息引用对象 |
 | event_id | string | 否 | 被动回复的事件 ID，与 `msg_id` 二选一，支持 `INTERACTION_CREATE`、`C2C_MSG_RECEIVE`、`FRIEND_ADD` |
-| msg_id | string | 否 | 被动回复的消息 ID，从 `C2C_MESSAGE_CREATE` 等事件的 `d.id` 获取；也可传 `GROUP_AT_MESSAGE_CREATE`、`GROUP_MESSAGE_CREATE` 事件的 `d.id`，私聊回复该群消息的发送者，要求为好友关系，有效期与次数按群消息规则计算 |
+| msg_id | string | 否 | 被动回复的消息 ID，从 `C2C_MESSAGE_CREATE` 等事件的 `d.id` 获取，60 分钟内有效；也可传 `GROUP_AT_MESSAGE_CREATE`、`GROUP_MESSAGE_CREATE` 事件的 `d.id`，私聊回复该群消息的发送者，要求为好友关系，有效期与次数按群消息规则计算 |
 | msg_seq | int | 否 | 回复序号，与 `msg_id` 联合使用，默认 1；相同 `msg_id + msg_seq` 重复发送会失败 |
 | is_wakeup | bool | 否 | 互动召回消息标记，与 msg_id、event_id 互斥 |
 | force_verify_image_resource | bool | 否 | 是否校验图片转存结果。为 `true` 时，图片转存失败将返回错误且不发送消息，默认为 `false` |
