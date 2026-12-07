@@ -68,13 +68,13 @@ API 调用成功时，响应体直接返回业务数据。例如：
 
 ## 唯一身份机制
 
-不同机器人（AppID）获取的用户、群聊和频道 OpenID 均不相同：
+不同的 `bot(AppID)` 获取到的用户 `openid`，群 `openid`，频道 `openid` 均不相同，若跨业务有关联用户身份需求，后续提供跨 `AppID` 绑定后，使用类似 `unionid` 的机制打通身份。
 
-- 单聊场景中的用户标识为 `user_openid`。
-- 群聊标识为 `group_openid`。
-- 用户在群内的标识为 `member_openid`。
-
-不同 AppID 下的 OpenID 不能直接互通。
+::: tip 举例
+- 不同 `bot` 在单聊场景，获取到的用户唯一识别 `openid` 不一样，称为 `user_openid`
+- 不同 `bot` 在群聊场景，获取到的群唯一识别号 `openid` 不一样，称为 `group_openid`
+- `bot` 在群聊场景，获取到用户在群内的唯一识别号，称为 `member_openid`
+:::
 
 ## 全链路追踪
 
