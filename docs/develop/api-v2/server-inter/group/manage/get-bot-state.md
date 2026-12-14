@@ -37,6 +37,14 @@
 | allow_proactive_msg | bool | 是否接收主动推送，`true` 表示接受主动推送 |
 | recv_msg_setting | string | 群内接收消息设置：`all`、`only_mention`、`mention_and_context` |
 | member_role | string | 群成员角色：`member` 普通成员、`owner` 群主、`admin` 管理员 |
+| admin_permissions | BotPermissionItem[] | 机器人管理员权限项及群主授权状态 |
+
+- **BotPermissionItem**
+
+| **属性** | **类型** | **说明** |
+| --- | --- | --- |
+| permission | string | 权限项：`remove_member` / `recall_others_message` / `at_all_members` |
+| group_authorized | bool | 群主是否授权机器人使用该项 |
 
 - **请求示例**
 
@@ -52,6 +60,20 @@ GET /v2/groups/3E5D8A1F7B2C9E4D6A0F1B3C5D7E9F2A/bot_state
   "joined_at": "2025-06-15T14:30:00+08:00",
   "allow_proactive_msg": false,
   "recv_msg_setting": "only_mention",
-  "member_role": "member"
+  "member_role": "admin",
+  "admin_permissions": [
+    {
+      "permission": "remove_member",
+      "group_authorized": true
+    },
+    {
+      "permission": "recall_others_message",
+      "group_authorized": true
+    },
+    {
+      "permission": "at_all_members",
+      "group_authorized": false
+    }
+  ]
 }
 ```

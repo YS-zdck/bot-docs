@@ -1,5 +1,17 @@
 # 变更记录
 
+## 20261211
+
+### 新增
+
+- **[查询群公告列表](./server-inter/group/manage/get-announces.md)**（`GET /v2/groups/{group_openid}/announces`）：新增查询群公告列表接口，返回公告与入群须知，支持游标分页。
+- **群机器人状态与权限事件**：新增 `GROUP_BOT_PROACTIVE_MSG_CHANGE`（机器人主动消息开关变更）、`GROUP_BOT_RECV_SCOPE_CHANGE`（机器人接收消息范围变更）、`GROUP_MEMBER_ROLE_CHANGE`（群成员角色变更）、`GROUP_BOT_PERMISSION_CHANGE`（机器人管理员权限变更）4 类事件。
+
+### 优化
+
+- **[获取群基本信息](./server-inter/group/manage/get-group-info.md)**（`GET /v2/groups/{group_openid}/info`）：响应新增 `owner_openid`（群主 openid）、`owner_union_openid`（群主在应用/开放平台下的统一标识（如有））；接口限频由 30 次/分钟调整为 30 次/秒（按 appid 维度）。
+- **[获取机器人群内状态](./server-inter/group/manage/get-bot-state.md)**（`GET /v2/groups/{group_openid}/bot_state`）：响应新增 `admin_permissions`，返回机器人管理员权限项及群主授权状态，固定 3 项（`remove_member` / `recall_others_message` / `at_all_members`）。
+
 ## 20261127
 
 ### 新增

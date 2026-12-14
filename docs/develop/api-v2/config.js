@@ -132,6 +132,7 @@ module.exports = {
                 "path": "/develop/api-v2/server-inter/group/manage/",
                 "children": [
                   "server-inter/group/manage/get-group-info.md",
+                  "server-inter/group/manage/get-announces.md",
                   "server-inter/group/manage/get-bot-state.md",
                   "server-inter/group/manage/get-members.md",
                   "server-inter/group/manage/get-member.md",

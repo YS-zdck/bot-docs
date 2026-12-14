@@ -18,7 +18,7 @@
 	</tr>
 	<tr>
     <td>接口频率限制</td>
-    <td>30 QPM</td>
+    <td>30 QPS</td>
 	</tr>
 </table>
 
@@ -39,6 +39,8 @@
 | group_tags | string[] | 群标签列表 |
 | group_member_num | int | 群成员人数 |
 | union_group_openid | string | 跨应用关联群 openid，当绑定了 3 方应用时有效 |
+| owner_openid | string | 群主 openid |
+| owner_union_openid | string | 群主在应用/开放平台下的统一标识（如有） |
 
 - **请求示例**
 
@@ -60,6 +62,7 @@ GET /v2/groups/3E5D8A1F7B2C9E4D6A0F1B3C5D7E9F2A/info
     "成长"
   ],
   "group_member_num": 256,
-  "union_group_openid": "A44E8413A363E09453BD414E320D3494"
+  "owner_openid": "B5D2C8A1E4F6A2C8D0E2F4A6B8C0D2E4",
+  "owner_union_openid": "U_9F3A7C21B4D5E6F7A8B9C0D1E2F3A4B5"
 }
 ```

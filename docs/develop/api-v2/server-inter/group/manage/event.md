@@ -386,3 +386,179 @@
   }
 }
 ```
+
+## 机器人主动消息开关变更
+
+群主或管理员开启或关闭机器人主动消息能力时触发。
+
+- **基本概况**
+
+| **项目** | **值** |
+| --- | --- |
+| intents | `1<<25` |
+| 事件类型 | `GROUP_BOT_PROACTIVE_MSG_CHANGE` |
+| 触发场景 | 群主或管理员开启或关闭机器人主动消息能力时触发 |
+
+- **事件字段**
+
+| **属性** | **类型** | **说明** |
+| --- | --- | --- |
+| timestamp | int | 事件时间戳（秒） |
+| group_openid | string | 群 openid |
+| bot_openid | string | 机器人 openid |
+| op_member_openid | string | 操作者 openid |
+| allow_proactive_msg | bool | 变更后是否允许主动消息 |
+| previous_allow_proactive_msg | bool | 变更前是否允许主动消息 |
+
+- **事件示例**
+
+```json
+{
+  "timestamp": 1796119332,
+  "group_openid": "C9E1A2F3B4D5E6F7A8B9C0D1E2F3A4B5",
+  "bot_openid": "A1B2C3D4E5F6A1B2C3D4E5F6A1B2C3D4",
+  "op_member_openid": "E7F8A9B0C1D2E3F4A5B6C7D8E9F0A1B2",
+  "allow_proactive_msg": false,
+  "previous_allow_proactive_msg": true
+}
+```
+
+## 机器人接收消息范围变更
+
+机器人的消息接收范围发生变化时触发。
+
+- **基本概况**
+
+| **项目** | **值** |
+| --- | --- |
+| intents | `1<<25` |
+| 事件类型 | `GROUP_BOT_RECV_SCOPE_CHANGE` |
+| 触发场景 | 机器人的消息接收范围发生变化时触发 |
+
+- **事件字段**
+
+| **属性** | **类型** | **说明** |
+| --- | --- | --- |
+| timestamp | int | 事件时间戳（Unix 秒） |
+| group_openid | string | 群 OpenID |
+| bot_openid | string | 机器人 OpenID |
+| op_member_openid | string | 操作者 OpenID |
+| recv_msg_setting | string | 变更后：`all` / `only_mention` / `mention_and_context` |
+| previous_recv_msg_setting | string | 变更前 |
+
+- **事件示例**
+
+```json
+{
+  "timestamp": 1796119332,
+  "group_openid": "C9E1A2F3B4D5E6F7A8B9C0D1E2F3A4B5",
+  "bot_openid": "A1B2C3D4E5F6A1B2C3D4E5F6A1B2C3D4",
+  "op_member_openid": "E7F8A9B0C1D2E3F4A5B6C7D8E9F0A1B2",
+  "recv_msg_setting": "all",
+  "previous_recv_msg_setting": "only_mention"
+}
+```
+
+## 群成员角色变更
+
+机器人在群内的角色发生变化（被设为管理员或取消管理员）时触发；被设为管理员时携带当前管理员权限快照。
+
+- **基本概况**
+
+| **项目** | **值** |
+| --- | --- |
+| intents | `1<<25` |
+| 事件类型 | `GROUP_MEMBER_ROLE_CHANGE` |
+| 触发场景 | 机器人在群内的角色发生变化（被设为管理员或取消管理员）时触发 |
+
+- **事件字段**
+
+| **属性** | **类型** | **说明** |
+| --- | --- | --- |
+| timestamp | int | 事件时间戳（Unix 秒） |
+| group_openid | string | 群 OpenID |
+| member_openid | string | 被变更成员的 openid |
+| op_member_openid | string | 操作者 openid |
+| member_role | string | 变更后角色：`member` / `admin` / `owner` |
+| previous_member_role | string | 变更前角色 |
+| admin_permissions | BotPermissionItem[] | 当前管理员权限快照（查询失败时为空） |
+
+- **BotPermissionItem**
+
+| **属性** | **类型** | **说明** |
+| --- | --- | --- |
+| permission | string | 权限项：`remove_member` / `recall_others_message` / `at_all_members` |
+| group_authorized | bool | 群主是否授权机器人使用该项 |
+
+- **事件示例**
+
+```json
+{
+  "timestamp": 1796119332,
+  "group_openid": "C9E1A2F3B4D5E6F7A8B9C0D1E2F3A4B5",
+  "member_openid": "A1B2C3D4E5F6A1B2C3D4E5F6A1B2C3D4",
+  "op_member_openid": "E7F8A9B0C1D2E3F4A5B6C7D8E9F0A1B2",
+  "member_role": "admin",
+  "previous_member_role": "member",
+  "admin_permissions": [
+    {
+      "permission": "remove_member",
+      "group_authorized": true
+    },
+    {
+      "permission": "recall_others_message",
+      "group_authorized": true
+    },
+    {
+      "permission": "at_all_members",
+      "group_authorized": false
+    }
+  ]
+}
+```
+
+## 机器人管理员权限变更
+
+群管理修改机器人的管理员权限项时触发，一次操作修改的多项权限在同一事件内下发。
+
+- **基本概况**
+
+| **项目** | **值** |
+| --- | --- |
+| intents | `1<<25` |
+| 事件类型 | `GROUP_BOT_PERMISSION_CHANGE` |
+| 触发场景 | 群管理修改机器人的管理员权限项时触发，一次操作修改的多项权限在同一事件内下发 |
+
+- **事件字段**
+
+| **属性** | **类型** | **说明** |
+| --- | --- | --- |
+| timestamp | int | 事件时间戳（Unix 秒） |
+| group_openid | string | 群 OpenID |
+| bot_openid | string | 机器人 OpenID |
+| op_member_openid | string | 操作者 OpenID |
+| changes | BotPermissionChangeItem[] | 本次变更的权限项 |
+
+- **BotPermissionChangeItem**
+
+| **属性** | **类型** | **说明** |
+| --- | --- | --- |
+| permission | string | `remove_member` / `recall_others_message` / `at_all_members`（与查询接口 permission 同一套） |
+| enabled | bool | 变更后是否开启 |
+
+- **事件示例**
+
+```json
+{
+  "timestamp": 1796119332,
+  "group_openid": "C9E1A2F3B4D5E6F7A8B9C0D1E2F3A4B5",
+  "bot_openid": "A1B2C3D4E5F6A1B2C3D4E5F6A1B2C3D4",
+  "op_member_openid": "E7F8A9B0C1D2E3F4A5B6C7D8E9F0A1B2",
+  "changes": [
+    {
+      "permission": "recall_others_message",
+      "enabled": true
+    }
+  ]
+}
+```

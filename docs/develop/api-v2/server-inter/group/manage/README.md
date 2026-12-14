@@ -5,6 +5,7 @@
 ## 群与机器人
 
 - [获取群基本信息](./get-group-info.md)
+- [查询群公告列表](./get-announces.md)
 - [获取机器人群内状态](./get-bot-state.md)
 
 ## 群成员

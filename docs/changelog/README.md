@@ -4,6 +4,19 @@ sidebar: auto
 
 # 文档更新日志
 
+## 2026-12-14
+
+#### 新增接口文档
+
+* [查询群公告列表](/develop/api-v2/server-inter/group/manage/get-announces)：新增 `GET /v2/groups/{group_openid}/announces`，返回公告与入群须知，支持游标分页
+* [群管理事件](/develop/api-v2/server-inter/group/manage/event)：新增 `GROUP_BOT_PROACTIVE_MSG_CHANGE`、`GROUP_BOT_RECV_SCOPE_CHANGE`、`GROUP_MEMBER_ROLE_CHANGE`、`GROUP_BOT_PERMISSION_CHANGE` 4 类事件
+
+#### 修改接口文档
+
+* [获取群基本信息](/develop/api-v2/server-inter/group/manage/get-group-info)：接口限频由 30 次/分钟调整为 30 次/秒，新增 `owner_openid`、`owner_union_openid` 返回字段
+* [获取机器人群内状态](/develop/api-v2/server-inter/group/manage/get-bot-state)：新增 `admin_permissions` 返回字段
+* [API 调用指南](/develop/api-v2/dev-prepare/api-call-guide)：唯一身份机制举例按官网原文修正
+
 ## 2026-11-28
 
 #### 新增接口文档
