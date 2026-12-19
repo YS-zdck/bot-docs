@@ -18,7 +18,7 @@
 	</tr>
 	<tr>
     <td>接口频率限制</td>
-    <td>30 QPM</td>
+    <td>30 QPS</td>
 	</tr>
 </table>
 

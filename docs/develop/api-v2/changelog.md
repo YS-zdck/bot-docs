@@ -1,5 +1,17 @@
 # 变更记录
 
+## 20261218
+
+### 新增
+
+- **自动建议（`suggest_prompt`）**：单聊消息（`POST /v2/users/{user_openid}/messages`）的文本、Markdown 消息，以及发送流式消息（`POST /v2/users/{user_openid}/stream_messages`）支持携带自动建议，单条消息最多 3 条、每条建议最多 20 个汉字。
+- **[API 调用指南](./dev-prepare/api-call-guide.md)**：新增「错误处理与重试策略」，说明可重试错误的退避与凭证刷新方式、不可重试错误的处理原则，并补充重点错误场景处理说明与异常调用处罚策略。
+
+### 下线
+
+- **群聊消息接收开关事件**：`GROUP_MSG_RECEIVE`（群聊消息接收开启）、`GROUP_MSG_REJECT`（群聊消息接收关闭）两个事件已下线，合并至 `GROUP_BOT_RECV_SCOPE_CHANGE`（机器人接收消息范围变更）事件。发送群聊消息接口的 `event_id` 支持事件同步调整为 `GROUP_BOT_RECV_SCOPE_CHANGE`。
+- **频道公告接口**：创建频道公告（`POST /guilds/{guild_id}/announces`）、删除频道公告（`DELETE /guilds/{guild_id}/announces/{message_id}`）两个接口此前已下线，本次仅补充文档中的下线标注与说明，不涉及接口变更。
+
 ## 20261211
 
 ### 新增

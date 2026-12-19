@@ -314,8 +314,7 @@ GROUP_AND_C2C_EVENT (1 << 25)
   - GROUP_AT_MESSAGE_CREATE // 用户在群里@机器人时收到的消息
   - GROUP_ADD_ROBOT         // 机器人被添加到群聊
   - GROUP_DEL_ROBOT         // 机器人被移出群聊
-  - GROUP_MSG_REJECT        // 群管理员主动在机器人资料页操作关闭通知
-  - GROUP_MSG_RECEIVE       // 群管理员主动在机器人资料页操作开启通知
+  - GROUP_BOT_RECV_SCOPE_CHANGE // 机器人接收消息范围变更
 
 INTERACTION (1 << 26)
   - INTERACTION_CREATE     // 互动事件创建时

@@ -4,6 +4,22 @@ sidebar: auto
 
 # 文档更新日志
 
+## 2026-12-18
+
+#### 新增接口文档
+
+* [单聊消息发送](/develop/api-v2/server-inter/message/send-receive/send)：单聊文本、Markdown 消息支持 `suggest_prompt` 自动建议
+* [流式消息](/develop/api-v2/server-inter/message/send-receive/streaming)：`input_state` 新增 `11`（自动建议生成中）、`20`（消息发送完成），支持 `suggest_prompt`（仅状态 20 携带）
+* [API 调用指南](/develop/api-v2/dev-prepare/api-call-guide)：新增「错误处理与重试策略」章节
+
+#### 修改接口文档
+
+* [群管理事件](/develop/api-v2/server-inter/group/manage/event)：标记 `GROUP_MSG_RECEIVE`、`GROUP_MSG_REJECT` 已下线，合并至 `GROUP_BOT_RECV_SCOPE_CHANGE`
+* [事件订阅](/develop/api-v2/dev-prepare/interface-framework/event-emit)：事件列表移除 `GROUP_MSG_REJECT`、`GROUP_MSG_RECEIVE`，新增 `GROUP_BOT_RECV_SCOPE_CHANGE`
+* [群聊消息发送](/develop/api-v2/server-inter/message/send-receive/send)：群聊 `event_id` 支持事件调整为 `GROUP_BOT_RECV_SCOPE_CHANGE`
+* [获取机器人群内状态](/develop/api-v2/server-inter/group/manage/get-bot-state)：限频调整为 30 QPS
+* [创建频道公告](/develop/api-v2/server-inter/channel/content/announces/post_guild_announces)、[删除频道公告](/develop/api-v2/server-inter/channel/content/announces/delete_guild_announces)：补充已下线标注
+
 ## 2026-12-14
 
 #### 新增接口文档

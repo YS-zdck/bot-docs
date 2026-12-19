@@ -101,6 +101,7 @@ QQ 用户可以在 QQ 客户端主动设置是否接收机器人发送的主动�
 | media | object | 否 | 富媒体对象，`msg_type=7` 时使用，`file_info` 来自单聊富媒体上传接口 |
 | card | [MessageCard](../type/card.md#messagecard-对象) | 否 | 图文卡片对象，`msg_type=8` 时必须填写 |
 | input_notify | object | 否 | 输入状态通知对象，仅 `msg_type=6` 时使用 |
+| suggest_prompt | SuggestPrompt[] | 否 | 自动建议结构。可使用消息类型：文本、Markdown；一个消息最多 3 个自动建议，每条建议最多 20 个汉字，不能为空 |
 | message_reference | MessageReference | 否 | 消息引用对象 |
 | event_id | string | 否 | 被动回复的事件 ID，与 `msg_id` 二选一，支持 `INTERACTION_CREATE`、`C2C_MSG_RECEIVE`、`FRIEND_ADD` |
 | msg_id | string | 否 | 被动回复的消息 ID，从 `C2C_MESSAGE_CREATE` 等事件的 `d.id` 获取，60 分钟内有效；也可传 `GROUP_AT_MESSAGE_CREATE`、`GROUP_MESSAGE_CREATE` 事件的 `d.id`，私聊回复该群消息的发送者，要求为好友关系，有效期与次数按群消息规则计算 |
@@ -114,6 +115,12 @@ QQ 用户可以在 QQ 客户端主动设置是否接收机器人发送的主动�
 | --- | --- | --- | --- |
 | input_type | int | 是 | 输入状态类型。当前使用 `1`，表示“正在输入”。 |
 | input_second | int | 是 | 输入状态持续时间，单位为秒。例如传 `60` 表示客户端展示约 60 秒“正在输入”状态。 |
+
+- **SuggestPrompt 对象**
+
+| **属性** | **类型** | **必填** | **说明** |
+| --- | --- | --- | --- |
+| text | string | 否 | 建议文本，点击后直接作为用户消息发送 |
 
 - **MessageReference 对象**
 
@@ -155,6 +162,40 @@ QQ 用户可以在 QQ 客户端主动设置是否接收机器人发送的主动�
   },
   "msg_id": "ROBOT1.0_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "msg_seq": 1
+}
+```
+
+- **文本消息带自动建议示例**
+
+请求数据包
+
+```json
+{
+  "msg_type": 0,
+  "content": "suggest_prompt 示例：这条消息带 3 条自动建议",
+  "suggest_prompt": [
+    { "text": "今天适合做点什么？" },
+    { "text": "讲个冷笑话" },
+    { "text": "推荐一部电影" }
+  ]
+}
+```
+
+- **Markdown 消息带自动建议示例**
+
+请求数据包
+
+```json
+{
+  "msg_type": 2,
+  "markdown": {
+    "content": "## suggest_prompt 示例\n\n这是一条 **Markdown** 消息，下面三条建议来自 `suggest_prompt`。"
+  },
+  "suggest_prompt": [
+    { "text": "把这段总结成三点" },
+    { "text": "换一种更正式的语气" },
+    { "text": "再补充一个例子" }
+  ]
 }
 ```
 
@@ -213,7 +254,7 @@ QQ 用户可以在 QQ 客户端主动设置是否接收机器人发送的主动�
 | media | object | 否 | 富媒体对象，`msg_type=7` 时使用，`file_info` 来自群聊富媒体上传接口 |
 | card | [MessageCard](../type/card.md#messagecard-对象) | 否 | 图文卡片对象，`msg_type=8` 时必须填写 |
 | message_reference | MessageReference | 否 | 消息引用对象，结构与单聊相同 |
-| event_id | string | 否 | 被动回复的事件 ID，与 `msg_id` 二选一，支持 `INTERACTION_CREATE`、`GROUP_ADD_ROBOT`、`GROUP_MSG_RECEIVE` |
+| event_id | string | 否 | 被动回复的事件 ID，与 `msg_id` 二选一，支持 `INTERACTION_CREATE`、`GROUP_ADD_ROBOT`、`GROUP_BOT_RECV_SCOPE_CHANGE` |
 | msg_id | string | 否 | 被动回复的消息 ID，从 `GROUP_AT_MESSAGE_CREATE` 等事件的 `d.id` 获取，60 分钟内有效；该 `msg_id` 也可用于[发送单聊消息](#单聊)接口，私聊回复该群消息的发送者（需为好友关系） |
 | msg_seq | int | 否 | 回复序号，与 `msg_id` 联合使用，默认 1；相同 `msg_id + msg_seq` 重复发送会失败 |
 | force_verify_image_resource | bool | 否 | 是否校验图片转存结果。为 `true` 时，图片转存失败将返回错误且不发送消息，默认为 `false` |
